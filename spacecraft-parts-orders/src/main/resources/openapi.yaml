@@ -1,0 +1,63 @@
+openapi: 3.0.0
+info:
+  title: Spacecraft Parts Orders
+  version: 1.0.0
+servers:
+  - url: http://localhost:8081
+paths:
+  /orders:
+    post:
+      summary: Create order
+      operationId: postOrder
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrderRequest'
+      responses:
+        '200':
+          description: The created order
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateOrderResponse'
+components:
+  schemas:
+    CreateOrderRequest:
+      type: object
+      properties:
+        lines:
+          type: array
+          items: 
+            type: object
+            properties:
+              quantity:
+                type: integer
+              product:
+                type: object
+                properties:
+                  id:
+                    type: string
+    CreateOrderResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        lines:
+          type: array
+          items: 
+            type: object
+            properties:
+              id:
+                type: string
+              quantity:
+                type: integer
+              product:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  name:
+                    type: string
+                  vendor:
+                    type: string
