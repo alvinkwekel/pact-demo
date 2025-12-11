@@ -82,6 +82,19 @@
 		<outputDirectory>${project.build.directory}/classes</outputDirectory>
 		<plugins>
 			<plugin>
+				<groupId>au.com.dius.pact.provider</groupId>
+				<artifactId>maven</artifactId>
+				<version>${pact.version}</version>
+				<configuration>
+					<pactBrokerUrl>http://localhost:9292</pactBrokerUrl>
+					<tags>
+						<tag>main</tag>
+						<tag>dev</tag>
+					</tags>
+					<projectVersion>${project.version}</projectVersion>
+				</configuration>
+			</plugin>
+			<plugin>
 				<groupId>org.openapitools</groupId>
 				<artifactId>openapi-generator-maven-plugin</artifactId>
 				<version>7.17.0</version>

@@ -1,7 +1,14 @@
 package com.example;
 
-import static org.mockito.ArgumentMatchers.anyString;
-
+import au.com.dius.pact.provider.junit5.HttpTestTarget;
+import au.com.dius.pact.provider.junit5.PactVerificationContext;
+import au.com.dius.pact.provider.junit5.PactVerificationInvocationContextProvider;
+import au.com.dius.pact.provider.junitsupport.Provider;
+import au.com.dius.pact.provider.junitsupport.State;
+import au.com.dius.pact.provider.junitsupport.loader.PactBroker;
+import com.example.generated.model.Product;
+import com.example.repository.ProductRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.TestTemplate;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -9,24 +16,13 @@ import org.mockito.Mockito;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
-import com.example.generated.model.Product;
-import com.example.repository.ProductRepository;
-
-import au.com.dius.pact.core.model.annotations.PactDirectory;
-import au.com.dius.pact.provider.junit5.HttpTestTarget;
-import au.com.dius.pact.provider.junit5.PactVerificationContext;
-import au.com.dius.pact.provider.junit5.PactVerificationInvocationContextProvider;
-import au.com.dius.pact.provider.junitsupport.Provider;
-import au.com.dius.pact.provider.junitsupport.State;
-import au.com.dius.pact.provider.junitsupport.loader.PactFolder;
-import lombok.extern.slf4j.Slf4j;
+import static org.mockito.ArgumentMatchers.anyString;
 
 @Slf4j
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
 @Provider("ProviderTeam")
-@PactFolder("target/pacts")
-@PactDirectory("pacts")
-// @PactBroker(url = "http://localhost:8080")
+//@PactFolder("src/test/resources/pacts")
+@PactBroker(url = "http://localhost:9292")
 public class ProviderPactTest {
 
     @MockitoBean
