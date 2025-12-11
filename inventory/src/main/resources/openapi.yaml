@@ -1,23 +1,10 @@
 openapi: 3.0.0
 info:
-  title: Spacecraft Parts Products
+  title: Spacecraft Parts Inventory
   version: 1.0.0
 servers:
   - url: http://localhost:8080
 paths:
-  /products:
-    get:
-      summary: Get all products
-      operationId: getAllProducts
-      responses:
-        '200':
-          description: A list of products
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Product'
   /products/{id}:
     get:
       summary: Get product
