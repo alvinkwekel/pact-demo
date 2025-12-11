@@ -1,0 +1,29 @@
+meta {
+  name: Create order
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8081/orders
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "lines": [
+          {
+              "product": {
+                  "id": "2"
+              },
+              "quantity": 20
+          }
+      ]
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
